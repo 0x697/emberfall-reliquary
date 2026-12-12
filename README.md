@@ -10,6 +10,19 @@ Combat is turn-based and fully telegraphed. Your hand fans across the bottom of 
 
 All art is procedural SVG drawn in code (creatures, card illustrations, the chapel backdrop) and all sound is synthesised with WebAudio, so the game plays offline from its own files with no network request. Mouse plays everything; keys 1-0 select cards, Space or E ends the turn, Esc cancels, D opens the deck, M mutes.
 
+## Requirement to evidence map
+
+| Requirement | Where it is proven |
+| --- | --- |
+| Deck visible | `screenshots/1-cover.jpg` top bar Deck (18), draw pile 13 and discard pile 6; deck view in `game/src/render.js`, deck state in `game/src/game-state.js` |
+| Hand of cards | `screenshots/1-cover.jpg` and `screenshots/4-boss.jpg` show a five-card fan with costs, types and rules text; cards defined in `game/src/card-library.js` |
+| Energy counter | `screenshots/1-cover.jpg` energy orb 3/3, `screenshots/4-boss.jpg` energy orb 4/4; energy rules in `game/src/combat-engine.js` |
+| Enemies with intents | `screenshots/1-cover.jpg` intent badges 10 Wax Lash, 9 Toll, 6 Lunge; `screenshots/4-boss.jpg` 22 Final Toll; intent logic in `game/src/enemy-library.js` |
+| Map of rooms ending a run | `screenshots/2-map.jpg` branching climb, legend for combat, elite, rest, merchant, mystery and relic vault, every road ending at The Cinder Abbot boss node; generation in `game/src/run-map.js` |
+| Depth | 39 cards in `game/src/card-library.js`, 11 enemy types plus 3 elites and the boss in `game/src/enemy-library.js`, 14 relics in `game/src/relic-library.js`, shop depth in `screenshots/3-shop.jpg` |
+| Verified playability | `tests/playtest.mjs`: a greedy bot plays full seeded runs through the real engine, 6 seeds, 3 boss wins, 3 losses on floors 9, 10 and 13, invariants held |
+| Offline static game | `game/index.html` plus ES modules under `game/src/`, procedural SVG art and WebAudio synth, no network request |
+
 ## Run it
 
 ```sh
