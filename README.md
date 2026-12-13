@@ -19,8 +19,9 @@ All art is procedural SVG drawn in code (creatures, card illustrations, the chap
 | Energy counter | `screenshots/1-cover.jpg` energy orb 3/3, `screenshots/4-boss.jpg` energy orb 4/4; energy rules in `game/src/combat-engine.js` |
 | Enemies with intents | `screenshots/1-cover.jpg` intent badges 10 Wax Lash, 9 Toll, 6 Lunge; `screenshots/4-boss.jpg` 22 Final Toll; intent logic in `game/src/enemy-library.js` |
 | Map of rooms ending a run | `screenshots/2-map.jpg` branching climb, legend for combat, elite, rest, merchant, mystery and relic vault, every road ending at The Cinder Abbot boss node; generation in `game/src/run-map.js` |
-| Depth | 39 cards in `game/src/card-library.js`, 11 enemy types plus 3 elites and the boss in `game/src/enemy-library.js`, 14 relics in `game/src/relic-library.js`, shop depth in `screenshots/3-shop.jpg` |
-| Verified playability | `tests/playtest.mjs`: a greedy bot plays full seeded runs through the real engine, 6 seeds, 3 boss wins, 3 losses on floors 9, 10 and 13, invariants held |
+| Depth | 39 cards across 4 rarities, every card upgraded, in `game/src/card-library.js`; 11 enemy types plus 3 elites and the boss in `game/src/enemy-library.js`; 14 relics in `game/src/relic-library.js`; 6 potions, 4 mystery events, 7 statuses (Poison, Burn, Weak, Vulnerable, Frail, Strength, Block), Powers, Exhaust, Retain, AoE and multi-hit; shop depth in `screenshots/3-shop.jpg` |
+| Presentation | Layered procedural chapel backdrop with stained rose window, god rays, mist and foreground pillars in `game/src/artwork.js`; every screenshot is a real 1280x720 headless-Chrome render of the staged game, intent, energy, hand and boss node legible at thumbnail size |
+| Verified playability | `tests/playtest.mjs`: a greedy bot plays full seeded runs through the real engine, 6 seeds, 3 boss wins, 3 losses on floors 9, 10 and 13, invariants held; re-run green after the visual iteration, engine and balance untouched |
 | Offline static game | `game/index.html` plus ES modules under `game/src/`, procedural SVG art and WebAudio synth, no network request |
 
 ## Run it

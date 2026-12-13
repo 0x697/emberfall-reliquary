@@ -83,17 +83,24 @@ export function cardArtSvg(card) {
   }).join('');
   const gid = `cg${card.id.replace(/[^a-z0-9]/gi, '')}${card.upgraded ? 'u' : ''}`;
   return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">`
-    + `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">`
-    + `<stop offset="0" stop-color="${hsl(h, 62, 34)}"/>`
-    + `<stop offset="0.62" stop-color="${hsl(h, 58, 19)}"/>`
-    + `<stop offset="1" stop-color="${hsl(h, 55, 10)}"/></linearGradient></defs>`
+    + `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0.7" y2="1">`
+    + `<stop offset="0" stop-color="${hsl(h, 72, 42)}"/>`
+    + `<stop offset="0.55" stop-color="${hsl(h, 64, 22)}"/>`
+    + `<stop offset="1" stop-color="${hsl(h, 60, 9)}"/></linearGradient>`
+    + `<radialGradient id="${gid}g" cx="0.5" cy="0.46" r="0.55">`
+    + `<stop offset="0" stop-color="${hsl(h, 95, 72, 0.55)}"/>`
+    + `<stop offset="1" stop-color="${hsl(h, 95, 72, 0)}"/></radialGradient></defs>`
     + `<rect width="100" height="100" fill="url(#${gid})"/>`
-    + `<circle cx="74" cy="24" r="13" fill="${hsl(44, 90, 76, 0.9)}"/>`
-    + `<circle cx="74" cy="24" r="19" fill="${hsl(44, 90, 66, 0.22)}"/>`
+    + `<circle cx="78" cy="20" r="11" fill="${hsl(44, 95, 80, 0.95)}"/>`
+    + `<circle cx="78" cy="20" r="18" fill="${hsl(44, 95, 66, 0.25)}"/>`
+    + `<path d="M0 0 L58 0 L18 100 L0 100 Z" fill="rgba(255,240,200,0.10)"/>`
     + spires + embers
-    + `<g transform="translate(24,20) scale(0.52)">`
-    + `<path d="${GLYPHS[card.art] || GLYPHS.flame}" fill="${hsl(h, 80, 60, 0.28)}" `
-    + `stroke="${hsl(h, 92, 80)}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>`
+    + `<rect width="100" height="100" fill="url(#${gid}g)"/>`
+    + `<path d="M0 100 L0 84 Q30 72 52 84 Q78 96 100 82 L100 100 Z" fill="${hsl(h, 45, 7, 0.85)}"/>`
+    + `<g transform="translate(19,14) scale(0.62)">`
+    + `<path d="${GLYPHS[card.art] || GLYPHS.flame}" fill="${hsl(h, 85, 62, 0.34)}" `
+    + `stroke="${hsl(h, 96, 84)}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></g>`
+    + `<rect x="1.5" y="1.5" width="97" height="97" fill="none" stroke="rgba(255,230,180,0.35)" stroke-width="3"/>`
     + `</svg>`;
 }
 
@@ -108,9 +115,9 @@ function eyes(x1, x2, y, hue, r = 3.4) {
 // horns, candle heads, wings, mitres, shrine doors, teeth.
 export function enemyArtSvg(enemy) {
   const h = enemy.hue;
-  const body = hsl(h, 42, 26);
-  const dark = hsl(h, 45, 15);
-  const cloth = hsl(h, 55, 34);
+  const body = hsl(h, 48, 31);
+  const dark = hsl(h, 50, 17);
+  const cloth = hsl(h, 60, 41);
   const accent = hsl(h, 90, 64);
   const parts = {
     imp: `<path d="M62 70 C40 44 30 22 36 6 C52 22 64 34 76 40 Z" fill="${dark}"/>`
@@ -206,18 +213,32 @@ export function enemyArtSvg(enemy) {
       + `<circle cx="100" cy="132" r="22" fill="${hsl(36, 100, 58, 0.24)}"/>`,
   };
   const inner = parts[enemy.art] || parts.imp;
+  const haloId = `halo${enemy.art}${h}`;
   return `<svg viewBox="0 0 200 220" aria-hidden="true">`
-    + `<ellipse cx="100" cy="208" rx="66" ry="10" fill="rgba(0,0,0,0.42)"/>`
+    + `<defs><radialGradient id="${haloId}" cx="0.5" cy="0.44" r="0.52">`
+    + `<stop offset="0" stop-color="${hsl(h, 85, 58, 0.42)}"/>`
+    + `<stop offset="0.62" stop-color="${hsl(h, 80, 48, 0.16)}"/>`
+    + `<stop offset="1" stop-color="${hsl(h, 80, 48, 0)}"/></radialGradient></defs>`
+    + `<circle cx="100" cy="104" r="94" fill="url(#${haloId})"/>`
+    + `<ellipse cx="100" cy="208" rx="72" ry="11" fill="rgba(0,0,0,0.55)"/>`
+    + `<ellipse cx="100" cy="206" rx="52" ry="7" fill="${hsl(h, 90, 55, 0.20)}"/>`
     + inner + `</svg>`;
 }
 
 // The Keeper: hooded, lantern raised, ember cloak.
 export function heroArtSvg() {
   return `<svg viewBox="0 0 200 220" aria-hidden="true">`
-    + `<ellipse cx="100" cy="208" rx="58" ry="10" fill="rgba(0,0,0,0.45)"/>`
-    + `<path d="M52 212 L70 108 Q100 88 130 108 L148 212 Q100 196 52 212" fill="#3a2b4d"/>`
-    + `<path d="M70 108 L100 212 L130 108 L114 98 H86 Z" fill="#54406e"/>`
-    + `<path d="M100 30 C128 30 140 56 136 88 Q100 104 64 88 C60 56 72 30 100 30" fill="#2c2040"/>`
+    + `<defs><radialGradient id="heroHalo" cx="0.56" cy="0.4" r="0.55">`
+    + `<stop offset="0" stop-color="rgba(255,176,66,0.40)"/>`
+    + `<stop offset="0.6" stop-color="rgba(255,150,60,0.14)"/>`
+    + `<stop offset="1" stop-color="rgba(255,150,60,0)"/></radialGradient></defs>`
+    + `<circle cx="104" cy="98" r="96" fill="url(#heroHalo)"/>`
+    + `<ellipse cx="100" cy="208" rx="64" ry="11" fill="rgba(0,0,0,0.55)"/>`
+    + `<ellipse cx="100" cy="206" rx="46" ry="7" fill="rgba(255,170,70,0.22)"/>`
+    + `<path d="M52 212 L70 108 Q100 88 130 108 L148 212 Q100 196 52 212" fill="#4a3766"/>`
+    + `<path d="M70 108 L100 212 L130 108 L114 98 H86 Z" fill="#6a5290"/>`
+    + `<path d="M100 30 C128 30 140 56 136 88 Q100 104 64 88 C60 56 72 30 100 30" fill="#382a52"/>`
+    + `<path d="M64 88 C60 56 72 30 100 30" fill="none" stroke="rgba(255,200,120,0.55)" stroke-width="4" stroke-linecap="round"/>`
     + `<ellipse cx="100" cy="72" rx="25" ry="29" fill="#120d1e"/>`
     + eyes(90, 110, 70, 42, 3.2)
     + `<path d="M64 88 Q100 108 136 88 L130 108 Q100 122 70 108 Z" fill="#c75b2a"/>`
@@ -229,41 +250,91 @@ export function heroArtSvg() {
     + `</svg>`;
 }
 
-// Layered chapel backdrop shared by combat screens: arches, rose window,
-// hanging censers, floor glow. Pure shapes, tinted per room kind.
+// Layered chapel backdrop shared by combat screens: lit stained arches,
+// rose window with god rays, censers, mist, perspective floor, foreground
+// pillars and a vignette. Pure shapes, tinted per room kind.
 export function backdropSvg(kind) {
   const h = kind === 'boss' ? 6 : kind === 'elite' ? 350 : 262;
-  const arches = [90, 320, 550, 780, 1010].map((x) =>
-    `<path d="M${x} 560 V250 Q${x + 70} 150 ${x + 140} 250 V560" fill="none" `
-    + `stroke="hsla(${h},45%,42%,0.35)" stroke-width="16"/>`
-    + `<path d="M${x + 22} 560 V262 Q${x + 70} 182 ${x + 118} 262 V560" fill="hsla(${h},50%,16%,0.5)"/>`).join('');
-  const censers = [210, 640, 1070].map((x, i) =>
-    `<path d="M${x} 0 V${86 + i * 22}" stroke="rgba(255,190,110,0.4)" stroke-width="2"/>`
-    + `<circle cx="${x}" cy="${102 + i * 22}" r="13" fill="hsla(36,95%,58%,0.85)"/>`
-    + `<circle cx="${x}" cy="${102 + i * 22}" r="30" fill="hsla(36,95%,58%,0.16)"/>`).join('');
-  const embers = Array.from({ length: 42 }, (_, i) => {
-    const x = (i * 173) % 1280;
-    const y = 90 + ((i * 97) % 520);
-    return `<circle cx="${x}" cy="${y}" r="${1 + (i % 3)}" fill="hsla(38,95%,66%,${0.25 + (i % 4) * 0.14})"/>`;
+  // Lit stained panes inside each arch, brighter toward the rose window.
+  const arches = [90, 320, 550, 780, 1010].map((x, i) => {
+    const glow = [0.16, 0.30, 0.42, 0.30, 0.16][i];
+    return `<path d="M${x + 22} 560 V262 Q${x + 70} 182 ${x + 118} 262 V560 Z" fill="url(#pane${kind})" opacity="${glow + 0.34}"/>`
+      + `<path d="M${x + 70} 196 V560 M${x + 22} 340 H${x + 118} M${x + 22} 440 H${x + 118}" stroke="hsla(${h},40%,10%,0.55)" stroke-width="5"/>`
+      + `<path d="M${x} 560 V250 Q${x + 70} 150 ${x + 140} 250 V560" fill="none" `
+      + `stroke="hsla(${h},48%,46%,0.5)" stroke-width="16"/>`
+      + `<path d="M${x + 8} 560 V254 Q${x + 70} 162 ${x + 132} 254 V560" fill="none" `
+      + `stroke="hsla(42,85%,66%,0.28)" stroke-width="3"/>`;
   }).join('');
+  const censers = [210, 640, 1070].map((x, i) =>
+    `<path d="M${x} 0 V${86 + i * 22}" stroke="rgba(255,190,110,0.45)" stroke-width="2"/>`
+    + `<circle cx="${x}" cy="${102 + i * 22}" r="13" fill="hsla(36,95%,60%,0.9)"/>`
+    + `<circle cx="${x}" cy="${102 + i * 22}" r="34" fill="hsla(36,95%,58%,0.18)"/>`).join('');
+  const embers = Array.from({ length: 64 }, (_, i) => {
+    const x = (i * 173 + 41) % 1280;
+    const y = 80 + ((i * 97) % 540);
+    return `<circle cx="${x}" cy="${y}" r="${1 + (i % 3)}" fill="hsla(38,95%,68%,${0.3 + (i % 4) * 0.16})"/>`;
+  }).join('');
+  // Stained segments of the rose window.
+  const petals = Array.from({ length: 12 }, (_, i) => {
+    const a = (i * Math.PI) / 6;
+    const cx = 640 + Math.cos(a) * 72;
+    const cy = 178 + Math.sin(a) * 72;
+    const hue = [36, 350, 262, 190][i % 4];
+    return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="27" fill="hsla(${hue},80%,56%,0.34)" stroke="hsla(42,85%,66%,0.4)" stroke-width="3"/>`;
+  }).join('');
+  const spokes = Array.from({ length: 8 }, (_, i) => {
+    const a = (i * Math.PI) / 4;
+    return `<path d="M640 178 L${(640 + Math.cos(a) * 112).toFixed(1)} ${(178 + Math.sin(a) * 112).toFixed(1)}" stroke="hsla(42,85%,66%,0.42)" stroke-width="5"/>`;
+  }).join('');
+  // God rays fanning down from the rose window.
+  const rays = [-0.62, -0.34, -0.1, 0.16, 0.42, 0.7].map((a) => {
+    const x2 = 640 + Math.sin(a) * 720;
+    return `<path d="M640 178 L${(x2 - 52).toFixed(0)} 640 L${(x2 + 52).toFixed(0)} 640 Z" fill="hsla(40,95%,64%,0.055)"/>`;
+  }).join('');
+  // Perspective floor tiles converging under the fighters.
+  const floorLines = Array.from({ length: 11 }, (_, i) => {
+    const x = i * 128;
+    return `<path d="M${x} 720 L${640 + (x - 640) * 0.42} 548" stroke="hsla(36,70%,52%,0.16)" stroke-width="3"/>`;
+  }).join('') + [576, 616, 668].map((y) =>
+    `<path d="M0 ${y} H1280" stroke="hsla(36,70%,52%,0.13)" stroke-width="3"/>`).join('');
+  // Foreground silhouette pillars at both edges for depth.
+  const pillars = [0, 1216].map((x) =>
+    `<path d="M${x} 720 V150 Q${x + 32} 96 ${x + 64} 150 V720 Z" fill="hsla(${h},45%,6%,0.82)"/>`
+    + `<path d="M${x + (x ? 4 : 60)} 720 V158" stroke="hsla(42,85%,64%,0.30)" stroke-width="4"/>`).join('');
+  const mist = [468, 522].map((y, i) =>
+    `<ellipse cx="${420 + i * 420}" cy="${y}" rx="430" ry="26" fill="hsla(${h},60%,70%,0.07)"/>`).join('');
   return `<svg class="backdrop" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">`
     + `<defs><linearGradient id="bg${kind}" x1="0" y1="0" x2="0" y2="1">`
-    + `<stop offset="0" stop-color="hsl(${h},48,15)"/>`
-    + `<stop offset="0.58" stop-color="hsl(${h},44,10)"/>`
-    + `<stop offset="1" stop-color="hsl(24,52,8)"/></linearGradient>`
+    + `<stop offset="0" stop-color="hsl(${h},52,19)"/>`
+    + `<stop offset="0.58" stop-color="hsl(${h},48,12)"/>`
+    + `<stop offset="1" stop-color="hsl(24,55,8)"/></linearGradient>`
+    + `<linearGradient id="pane${kind}" x1="0" y1="0" x2="0" y2="1">`
+    + `<stop offset="0" stop-color="hsla(40,92%,62%,0.85)"/>`
+    + `<stop offset="0.55" stop-color="hsla(${h},70%,42%,0.55)"/>`
+    + `<stop offset="1" stop-color="hsla(${h},60%,18%,0.25)"/></linearGradient>`
+    + `<radialGradient id="rose${kind}" cx="0.5" cy="0.5" r="0.5">`
+    + `<stop offset="0" stop-color="hsla(44,98%,74%,0.95)"/>`
+    + `<stop offset="0.45" stop-color="hsla(34,95%,58%,0.55)"/>`
+    + `<stop offset="1" stop-color="hsla(30,90%,52%,0)"/></radialGradient>`
     + `<radialGradient id="floor${kind}" cx="0.5" cy="0.86" r="0.75">`
-    + `<stop offset="0" stop-color="hsla(30,90%,52%,0.34)"/>`
-    + `<stop offset="1" stop-color="hsla(30,90%,52%,0)"/></radialGradient></defs>`
+    + `<stop offset="0" stop-color="hsla(30,92%,54%,0.40)"/>`
+    + `<stop offset="1" stop-color="hsla(30,92%,54%,0)"/></radialGradient>`
+    + `<radialGradient id="vig${kind}" cx="0.5" cy="0.46" r="0.78">`
+    + `<stop offset="0.62" stop-color="rgba(0,0,0,0)"/>`
+    + `<stop offset="1" stop-color="rgba(4,2,8,0.62)"/></radialGradient></defs>`
     + `<rect width="1280" height="720" fill="url(#bg${kind})"/>`
-    + `<circle cx="640" cy="178" r="104" fill="none" stroke="hsla(42,85%,64%,0.4)" stroke-width="7"/>`
-    + `<circle cx="640" cy="178" r="66" fill="hsla(30,90%,56%,0.16)"/>`
-    + Array.from({ length: 8 }, (_, i) => {
-      const a = (i * Math.PI) / 4;
-      return `<path d="M640 178 L${640 + Math.cos(a) * 104} ${178 + Math.sin(a) * 104}" stroke="hsla(42,85%,64%,0.32)" stroke-width="5"/>`;
-    }).join('')
-    + arches + censers + embers
-    + `<rect y="548" width="1280" height="172" fill="hsl(24,40,7)"/>`
+    + arches
+    + `<circle cx="640" cy="178" r="150" fill="url(#rose${kind})"/>`
+    + petals + spokes
+    + `<circle cx="640" cy="178" r="112" fill="none" stroke="hsla(42,88%,68%,0.55)" stroke-width="8"/>`
+    + `<circle cx="640" cy="178" r="34" fill="hsla(44,98%,76%,0.9)"/>`
+    + `<circle cx="640" cy="178" r="34" fill="none" stroke="hsla(42,88%,68%,0.6)" stroke-width="5"/>`
+    + rays + censers + mist + embers
+    + `<rect y="548" width="1280" height="172" fill="hsl(24,42,7)"/>`
+    + floorLines
     + `<rect width="1280" height="720" fill="url(#floor${kind})"/>`
-    + `<path d="M0 548 H1280" stroke="hsla(36,80%,55%,0.4)" stroke-width="3"/>`
+    + `<path d="M0 548 H1280" stroke="hsla(36,85%,58%,0.5)" stroke-width="3"/>`
+    + pillars
+    + `<rect width="1280" height="720" fill="url(#vig${kind})"/>`
     + `</svg>`;
 }

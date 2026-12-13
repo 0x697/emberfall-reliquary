@@ -123,6 +123,7 @@ function stageBoss(state) {
   run.hero.block = 9;
   run.hero.strength = 2;
   setHand(combat, ['cataclysm-bell', 'veil-of-vespers+', 'grave-moths+', 'executioners-psalm', 'mirror-of-soot']);
+  combat.selectedUid = combat.hand[0].uid; // Cataclysm Bell raised, boss targeted
   combat.powers = [
     { id: 'plague-choir', upgraded: false, uid: 9101 },
     { id: 'iron-psalm', upgraded: true, uid: 9102 },

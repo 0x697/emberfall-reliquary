@@ -122,7 +122,7 @@ function enemyHtml(state, enemy) {
   const combat = state.run.combat;
   const selected = combat.hand.find((e) => e.uid === combat.selectedUid);
   const targetable = selected && needsTarget(resolveCard(selected)) && !enemy.dead;
-  const size = Math.round(196 * enemy.scale);
+  const size = Math.round((enemy.boss ? 174 : 214) * enemy.scale);
   return `<div class="enemy ${enemy.dead ? 'enemy-dead' : ''} ${targetable ? 'targetable' : ''} ${enemy.flash ? 'enemy-flash' : ''}"
       data-action="target-enemy" data-uid="${enemy.uid}" title="${esc(enemy.blurb)}">
     ${enemy.dead ? '' : intentBadgeHtml(enemy)}
@@ -140,8 +140,8 @@ function handHtml(state) {
   return `<div class="hand">${combat.hand.map((entry, i) => {
     const card = resolveCard(entry);
     const mid = (n - 1) / 2;
-    const rot = (i - mid) * 4.2;
-    const lift = Math.abs(i - mid) * 7;
+    const rot = (i - mid) * 3.4;
+    const lift = Math.abs(i - mid) * 6;
     const selected = combat.selectedUid === entry.uid;
     return `<div class="hand-slot" style="transform:rotate(${selected ? 0 : rot}deg) translateY(${selected ? -34 : lift}px);z-index:${selected ? 30 : i + 1}">
       ${cardHtml(entry, {
@@ -208,7 +208,7 @@ export function mapHtml(state, modal = false) {
       if (!next) continue;
       const onPath = node.visited && next.visited;
       const reachable = node.id === run.currentNodeId && available.has(nextId);
-      edges.push(`<path d="M${node.x * 760} ${node.y * 600} Q${(node.x + next.x) * 380} ${(node.y + next.y) * 300} ${next.x * 760} ${next.y * 600}" `
+      edges.push(`<path d="M${node.x * 800} ${node.y * 600} Q${(node.x + next.x) * 400} ${(node.y + next.y) * 300} ${next.x * 800} ${next.y * 600}" `
         + `class="map-edge ${onPath ? 'edge-path' : ''} ${reachable ? 'edge-live' : ''}"/>`);
     }
   }
@@ -222,7 +222,7 @@ export function mapHtml(state, modal = false) {
     const attrs = isAvailable ? `data-action="enter-node" data-node="${node.id}" role="button"` : '';
     return `<div class="${cls}" ${attrs} style="left:${node.x * 100}%;top:${node.y * 100}%"
       title="${meta.label} — Floor ${node.floor + 1}${isAvailable ? ' (click to enter)' : ''}">
-      ${glyphSvg(meta.glyph, meta.hue, node.kind === 'boss' ? 34 : 21)}
+      ${node.kind === 'boss' ? '<span class="boss-node-label">THE CINDER ABBOT</span>' : ''}${glyphSvg(meta.glyph, meta.hue, node.kind === 'boss' ? 42 : 24)}
     </div>`;
   }).join('');
   const legend = Object.entries(ROOM_META).map(([kind, meta]) =>
@@ -233,7 +233,7 @@ export function mapHtml(state, modal = false) {
       <h2 class="panel-title">The Climb</h2>
       <p class="panel-sub">Choose your path through the Reliquary. Every road ends at the Abbot's chapel.</p>
       <div class="map-board">
-        <svg class="map-edges" viewBox="0 0 760 600" preserveAspectRatio="none">${edges.join('')}</svg>
+        <svg class="map-edges" viewBox="0 0 800 600" preserveAspectRatio="none">${edges.join('')}</svg>
         ${nodes}
       </div>
       <div class="map-legend">${legend}</div>
